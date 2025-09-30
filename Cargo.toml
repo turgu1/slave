@@ -1,0 +1,46 @@
+[package]
+name = "esp32-i2c-slave"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "I2C slave driver implementation for ESP32 family of processors"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/esp32-i2c-slave"
+keywords = ["esp32", "i2c", "slave", "embedded", "no-std"]
+categories = ["embedded", "hardware-support", "no-std"]
+
+[dependencies]
+esp-hal = { version = "1.0.0-rc.0", features = [] }
+embedded-hal = "1.0"
+critical-section = "1.1"
+
+[dev-dependencies]
+esp-backtrace = { version = "0.14", features = [
+    "esp32c3",
+    "panic-handler",
+    "exception-handler",
+    "println",
+] }
+esp-println = { version = "0.11", default-features = false, features = [
+    "esp32c3",
+    "uart",
+] }
+
+[features]
+default = []
+esp32 = ["esp-hal/esp32"]
+esp32c2 = ["esp-hal/esp32c2"]
+esp32c3 = ["esp-hal/esp32c3"]
+esp32c6 = ["esp-hal/esp32c6"]
+esp32h2 = ["esp-hal/esp32h2"]
+esp32s2 = ["esp-hal/esp32s2"]
+esp32s3 = ["esp-hal/esp32s3"]
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = true
